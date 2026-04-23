@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daily Poll — Firefox New Tab widget</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="widget widget-poll" id="poll-widget" aria-labelledby="poll-heading">
+      <!-- populated by poll.js -->
+    </div>
+  </main>
+
+  <div class="toggle-hint" id="toggle-hint">press 1–5 to switch days</div>
+
+  <p class="sr-only">
+    Keyboard shortcuts: press 1 through 5 to switch between daily polls.
+    Press R to reset the current poll. Use left and right arrow keys to step between days.
+  </p>
+
+  <script src="poll.js"></script>
+</body>
+</html>
