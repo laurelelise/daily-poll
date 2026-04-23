@@ -6,8 +6,6 @@
 const POLLS = [
   {
     id: "desk-companion",
-    dayLabel: "Mon",
-    dateLabel: "Apr 20",
     question: "Your ideal desk companion?",
     options: [
       { label: "Cats",       baseVotes: 5912 },
@@ -17,8 +15,6 @@ const POLLS = [
   },
   {
     id: "pineapple-pizza",
-    dayLabel: "Tue",
-    dateLabel: "Apr 21",
     question: "Pineapple on pizza: settle it.",
     options: [
       { label: "Absolutely",          baseVotes: 6017 },
@@ -28,8 +24,6 @@ const POLLS = [
   },
   {
     id: "ai-daily",
-    dayLabel: "Wed",
-    dateLabel: "Apr 22",
     question: "AI in your daily life?",
     options: [
       { label: "Yes",       baseVotes: 7422 },
@@ -39,8 +33,6 @@ const POLLS = [
   },
   {
     id: "best-work",
-    dayLabel: "Thu",
-    dateLabel: "Apr 23",
     question: "When do you do your best work?",
     options: [
       { label: "Morning",    baseVotes: 4981 },
@@ -50,8 +42,6 @@ const POLLS = [
   },
   {
     id: "weekend-energy",
-    dayLabel: "Fri",
-    dateLabel: "Apr 24",
     question: "Perfect weekend energy?",
     options: [
       { label: "Chill at home",      baseVotes: 6520 },
@@ -59,7 +49,119 @@ const POLLS = [
       { label: "See friends",        baseVotes: 3705 },
     ],
   },
+  {
+    id: "tabs-open",
+    question: "Tabs open right now?",
+    options: [
+      { label: "1–5",  baseVotes: 3812 },
+      { label: "6–25", baseVotes: 8124 },
+      { label: "50+",  baseVotes: 4506 },
+    ],
+  },
+  {
+    id: "coffee-tea",
+    question: "Coffee, tea, or neither?",
+    options: [
+      { label: "Coffee",  baseVotes: 7903 },
+      { label: "Tea",     baseVotes: 4217 },
+      { label: "Neither", baseVotes: 2108 },
+    ],
+  },
+  {
+    id: "dark-light",
+    question: "Your vibe: dark mode or light mode?",
+    options: [
+      { label: "Dark always",  baseVotes: 8744 },
+      { label: "Light always", baseVotes: 3021 },
+      { label: "Auto / depends", baseVotes: 3115 },
+    ],
+  },
+  {
+    id: "phone-nightstand",
+    question: "Phone on the nightstand?",
+    options: [
+      { label: "Right next to me", baseVotes: 9013 },
+      { label: "In another room",  baseVotes: 4221 },
+      { label: "Airplane mode",    baseVotes: 1507 },
+    ],
+  },
+  {
+    id: "inbox",
+    question: "Inbox situation?",
+    options: [
+      { label: "Inbox zero",              baseVotes: 2104 },
+      { label: "Somewhere in the middle", baseVotes: 5993 },
+      { label: "Sea of unread",           baseVotes: 6508 },
+    ],
+  },
+  {
+    id: "season",
+    question: "Favorite season?",
+    options: [
+      { label: "Spring",            baseVotes: 4002 },
+      { label: "Summer",            baseVotes: 4521 },
+      { label: "Fall-winter team",  baseVotes: 6115 },
+    ],
+  },
+  {
+    id: "book-or-adaptation",
+    question: "Book or the adaptation?",
+    options: [
+      { label: "Read the book", baseVotes: 5112 },
+      { label: "Watch it",      baseVotes: 3904 },
+      { label: "Why not both",  baseVotes: 5998 },
+    ],
+  },
+  {
+    id: "socks-sandals",
+    question: "Socks with sandals?",
+    options: [
+      { label: "Hard no",   baseVotes: 9844 },
+      { label: "Sometimes", baseVotes: 3211 },
+      { label: "Iconic",    baseVotes: 1409 },
+    ],
+  },
+  {
+    id: "late-night-snack",
+    question: "Late-night snack energy?",
+    options: [
+      { label: "Sweet",                   baseVotes: 6221 },
+      { label: "Salty",                   baseVotes: 5912 },
+      { label: "I don't snack at night",  baseVotes: 2988 },
+    ],
+  },
+  {
+    id: "album-drop",
+    question: "New album drops: how do you listen?",
+    options: [
+      { label: "Start to finish", baseVotes: 4501 },
+      { label: "Shuffle",         baseVotes: 6823 },
+      { label: "Just the singles", baseVotes: 3104 },
+    ],
+  },
+  {
+    id: "productivity",
+    question: "Productivity hack of choice?",
+    options: [
+      { label: "Pomodoro",              baseVotes: 5123 },
+      { label: "Long deep-work blocks", baseVotes: 4811 },
+      { label: "Vibes",                 baseVotes: 5204 },
+    ],
+  },
+  {
+    id: "news",
+    question: "Best way to read the news?",
+    options: [
+      { label: "Newsletter",          baseVotes: 4021 },
+      { label: "Scrolling headlines", baseVotes: 7612 },
+      { label: "Podcast",             baseVotes: 2992 },
+    ],
+  },
 ];
+
+/* Show "today" in the header. One poll per load, so date can be live. */
+const TODAY = new Date();
+const HEADER_DATE = `${TODAY.toLocaleDateString("en-US", { weekday: "short" })} · ${TODAY.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
 
 const root = document.getElementById("poll-widget");
 const hint = document.getElementById("toggle-hint");
@@ -119,7 +221,7 @@ function renderPreVote() {
           <span class="poll-dot" aria-hidden="true"></span>
           <span class="poll-label">Live · Daily Poll</span>
         </span>
-        <span class="poll-date">${poll.dayLabel} · ${poll.dateLabel}</span>
+        <span class="poll-date">${HEADER_DATE}</span>
       </div>
 
       <h3 class="poll-question" id="poll-heading">${poll.question}</h3>
@@ -181,7 +283,7 @@ function renderResults() {
           <span class="poll-dot" aria-hidden="true"></span>
           <span class="poll-label">Live · Results</span>
         </span>
-        <span class="poll-date">${poll.dayLabel} · ${poll.dateLabel}</span>
+        <span class="poll-date">${HEADER_DATE}</span>
       </div>
 
       <h3 class="poll-question" id="poll-heading">${poll.question}</h3>
@@ -350,15 +452,12 @@ function onKeydown(e) {
   const tag = (e.target && e.target.tagName) || "";
   if (tag === "INPUT" || tag === "TEXTAREA" || e.target.isContentEditable) return;
 
-  if (e.key >= "1" && e.key <= "5") {
+  if (e.key === "ArrowRight") {
     fadeHint();
-    switchToDay(Number(e.key) - 1);
-  } else if (e.key === "ArrowRight") {
-    fadeHint();
-    switchToDay(Math.min(POLLS.length - 1, state.currentDay + 1));
+    switchToDay((state.currentDay + 1) % POLLS.length);
   } else if (e.key === "ArrowLeft") {
     fadeHint();
-    switchToDay(Math.max(0, state.currentDay - 1));
+    switchToDay((state.currentDay - 1 + POLLS.length) % POLLS.length);
   } else if (e.key === "r" || e.key === "R") {
     fadeHint();
     resetCurrent();
