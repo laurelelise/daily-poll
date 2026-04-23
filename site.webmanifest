@@ -1,0 +1,11 @@
+{
+  "name": "Daily Poll",
+  "short_name": "Daily Poll",
+  "icons": [
+    { "src": "android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#764edd",
+  "background_color": "#f2f0f8",
+  "display": "standalone"
+}
